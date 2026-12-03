@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f2f4f2">
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
   <link rel="preload" href="./assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=cmwe-figures-2">
+  <link rel="stylesheet" href="./styles.css?v=cmwe-labels-icons-7">
   <script src="./script.js?v=cmwe-motion" defer></script>
 </head>
 <body>
@@ -38,11 +38,11 @@
       <div class="shell">
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1 id="paper-title"><span data-zh="从组织上下文">From Organizational Context to </span><span class="title-phrase" data-zh="到可靠工作">Reliable Work</span><span class="sr-only" data-zh="：">: </span><span class="paper-subtitle" data-zh="大语言模型组织智能综述">A Survey on Organizational Intelligence of LLM</span></h1>
+            <h1 id="paper-title"><span data-zh="从">From </span><span class="title-context" data-zh="组织上下文">Organizational Context</span><span data-zh=""> to </span><span class="title-phrase"><span class="title-connector" data-zh="到"></span><span data-zh="可靠工作">Reliable Work</span></span><span class="sr-only" data-zh="：">: </span><span class="paper-subtitle" data-zh="大语言模型组织智能综述">A Survey on Organizational Intelligence of LLM</span></h1>
             <p class="hero-summary"><span data-zh="基于大语言模型的系统如何利用组织证据、理解角色与规则，并在组织变化中可靠地开展工作？本综述将这些能力纳入 ">How can LLM-based systems use organizational evidence, understand roles and rules, and carry out reliable work as the organization changes? This survey brings those capabilities together in the </span><strong data-zh="CMWE 框架">CMWE framework</strong><span data-zh="，并梳理现有基准如何评估这些能力。"> and examines how existing benchmarks evaluate them.</span></p>
             <div class="hero-actions">
-              <a class="button button-primary" href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence" data-zh="GitHub 文献列表">GitHub reading list</a>
-              <a class="button button-outline" href="#cite" data-zh="引用本综述">Cite this survey</a>
+              <a class="button button-primary" href="https://github.com/organizational-intelligence/Awesome-organizational-intelligence"><svg class="button-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.725-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.809 1.305 3.493.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.332-5.467-5.93 0-1.31.468-2.382 1.235-3.222-.123-.303-.535-1.524.117-3.176 0 0 1.008-.323 3.301 1.23a11.51 11.51 0 0 1 3.004-.404c1.02.005 2.047.138 3.006.404 2.291-1.553 3.297-1.23 3.297-1.23.654 1.652.242 2.873.12 3.176.769.84 1.232 1.912 1.232 3.222 0 4.61-2.807 5.625-5.48 5.922.43.372.823 1.102.823 2.222 0 1.606-.015 2.9-.015 3.293 0 .322.216.694.825.576C20.565 21.796 24 17.3 24 12c0-6.627-5.373-12-12-12Z"/></svg><span data-zh="GitHub 文献列表">GitHub reading list</span></a>
+              <a class="button button-outline" href="#cite"><svg class="button-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21c3 0 7-3 7-8V3H2v10h5c0 4-3 5-4 5Z"/><path d="M15 21c3 0 7-3 7-8V3h-8v10h5c0 4-3 5-4 5Z"/></svg><span data-zh="引用本综述">Cite this survey</span></a>
             </div>
           </div>
 
@@ -54,14 +54,14 @@
                 <a class="text-link" href="#framework" data-zh="总览">Overview</a>
               </div>
             </div>
-            <p class="sr-only" data-zh="上下文锚定、组织建模与工作模式相互影响。组织演进利用三者积累的经验，推动这些能力持续改进。">Context Grounding, Modeling, and Work Patterns inform one another. Evolution learns from their experience and improves all three capabilities.</p>
+            <p class="sr-only" data-zh="组织上下文锚定、组织建模与组织工作模式相互影响。组织演进利用三者积累的经验，推动这些能力持续改进。">Organizational Context Grounding, Organizational Modeling, and Organizational Work Patterns inform one another. Evolution learns from their experience and improves all three capabilities.</p>
             <div class="map-path" aria-hidden="true"><span data-zh="组织上下文">Organizational context</span><span data-zh="可靠工作">Reliable work</span></div>
             <div class="map-links">
-              <a class="map-node context" href="#context"><b>C</b><span><span data-zh="上下文">Context</span><br><span data-zh="锚定">Grounding</span></span></a>
+              <a class="map-node context" href="#context"><b>C</b><span data-zh="组织上下文锚定">Organizational Context Grounding</span></a>
               <span class="map-connector" aria-hidden="true">↔</span>
-              <a class="map-node modeling" href="#modeling" aria-label="M · Organizational Modeling" data-zh-aria-label="M · 组织建模"><b>M</b><span data-zh="建模">Modeling</span></a>
+              <a class="map-node modeling" href="#modeling" aria-label="M · Organizational Modeling" data-zh-aria-label="M · 组织建模"><b>M</b><span data-zh="组织建模">Organizational Modeling</span></a>
               <span class="map-connector" aria-hidden="true">↔</span>
-              <a class="map-node work" href="#work"><b>W</b><span><span data-zh="工作">Work</span><br><span data-zh="模式">Patterns</span></span></a>
+              <a class="map-node work" href="#work"><b>W</b><span data-zh="组织工作模式">Organizational Work Patterns</span></a>
             </div>
             <div class="map-loop" aria-hidden="true"><span data-zh="经验与反馈">Experience and feedback</span></div>
             <a class="map-node map-evolution evolution" href="#evolution"><b>E</b><span><span data-zh="组织演进">Organizational Evolution</span> <small data-zh="改进上述三项能力">Improves all three capabilities</small></span></a>
@@ -77,26 +77,29 @@
               <span>Runze Jiang<sup>3,2</sup>,</span>
               <span>Yichen Sun<sup>1</sup>,</span>
               <span>Qirui Liu<sup>1</sup>,</span>
+              <span>Licheng Pan<sup>1</sup>,</span>
+              <span>Han Zheng<sup>1</sup>,</span>
+              <span>Boxuan Wang<sup>1</sup>,</span>
               <span>Yabo Chen<sup>4</sup>,</span>
               <span>Long Ma<sup>5</sup>,</span>
-              <span>Chen Deng<sup>6</sup>,</span>
+              <span>Cheng Deng<sup>6</sup>,</span>
               <span>Zhizhi Peng<sup>1</sup>,</span>
               <span>Shuaike Dong<sup>2</sup>,</span>
               <span>Liu Yang<sup>2</sup>,</span>
               <span>Zhujun Xue<sup>2</sup>,</span>
               <span>Boran Jin<sup>2,7</sup>,</span>
-              <span>Yitong Yang<sup>2</sup>,</span>
               <span>Zhen Wang<sup>8</sup>,</span>
+              <span>Yitong Yang<sup>2</sup>,</span>
               <span>Zhen Bi<sup>1</sup>,</span>
               <span>Dongyuan Li<sup>8</sup>,</span>
               <span>Bingyu Zhu<sup>2,‡</sup>,</span>
               <span>Longtao Huang<sup>2</sup>,</span>
-              <span>Kui Ren<sup>1</sup></span>
+              <span>Kui Ren<sup>1,†</sup></span>
             </p>
             <ul class="author-notes" aria-label="Author contributions" data-zh-aria-label="作者贡献说明">
               <li><strong>*</strong> <span data-zh="共同贡献">Equal contribution</span></li>
               <li><strong>†</strong> <span data-zh="通讯作者">Corresponding author</span></li>
-              <li><strong>‡</strong> <span data-zh="项目负责人">Project leader</span></li>
+              <li><strong>‡</strong> <span data-zh="项目负责人">Project Leader</span></li>
             </ul>
           </div>
         </div>
@@ -107,8 +110,8 @@
           <li><img src="./assets/logos/peking-university.svg" alt="" width="44" height="44"><span><sup>3</sup> <span data-zh="北京大学">Peking University</span></span></li>
           <li><img src="./assets/logos/shanghai-jiao-tong-university.svg" alt="" width="44" height="44"><span><sup>4</sup> <span data-zh="上海交通大学">Shanghai Jiao Tong University</span></span></li>
           <li><img src="./assets/logos/ustc.svg" alt="" width="44" height="44"><span><sup>5</sup> <span data-zh="中国科学技术大学">University of Science and Technology of China</span></span></li>
-          <li class="affiliation-text"><span><sup>6</sup> <span data-zh="伦敦大学学院">University College London</span></span></li>
-          <li class="affiliation-text"><span><sup>7</sup> <span data-zh="代尔夫特理工大学">Delft University of Technology</span></span></li>
+          <li><img class="affiliation-wordmark" src="./assets/logos/university-college-london.svg" alt="" width="72" height="44"><span><sup>6</sup> <span data-zh="伦敦大学学院">University College London</span></span></li>
+          <li><img class="affiliation-wordmark" src="./assets/logos/delft-university-of-technology.svg" alt="" width="72" height="44"><span><sup>7</sup> <span data-zh="代尔夫特理工大学">Delft University of Technology</span></span></li>
           <li><img src="./assets/logos/university-of-tokyo.png" alt="" width="44" height="44"><span><sup>8</sup> <span data-zh="东京大学">The University of Tokyo</span></span></li>
         </ul>
       </div>
@@ -132,7 +135,7 @@
                    srcset="./assets/figures/overview.webp 1320w, ./assets/figures/overview-large.webp 2640w"
                    sizes="87vw" width="1320" height="621" loading="lazy" decoding="async"
                    alt="CMWE overview. Grounded evidence and organizational models support work, while work outcomes and experience feed back into context, modeling, and capability evolution."
-                   data-zh-alt="CMWE 总览。组织证据和组织模型为工作提供支持，工作结果与经验则反馈到上下文锚定、组织建模与能力演进。">
+                   data-zh-alt="CMWE 总览。组织证据和组织模型为工作提供支持，工作结果与经验则反馈到组织上下文锚定、组织建模与能力演进。">
             </picture>
           </a>
           <figcaption><span data-zh="CMWE 框架及其反馈回路。">The CMWE framework and its feedback loops.</span></figcaption>
@@ -157,7 +160,7 @@
               <p class="dimension-tag"><span class="dimension-mark" aria-hidden="true">C</span> <span data-zh="组织上下文锚定">Organizational Context Grounding</span></p>
               <h3 id="context-title" data-zh="把分散的记录转化为可用证据">Turn scattered records into usable evidence</h3>
               <p data-zh="从消息、文档、记录和观察中采集证据，再加以组织和维护，让系统检索到有权访问且当前有效的信息，并依据这些信息作出决策。">Capture evidence from messages, documents, records, and observations. Structure and maintain it so a system can retrieve authorized, current information and use it faithfully in decisions.</p>
-              <ul class="topic-list" aria-label="Context grounding topics" data-zh-aria-label="上下文锚定研究主题">
+              <ul class="topic-list" aria-label="Organizational Context Grounding topics" data-zh-aria-label="组织上下文锚定研究主题">
                 <li data-zh="上下文采集">Acquisition</li><li data-zh="证据结构化">Evidence structuring</li><li data-zh="上下文维护">Maintenance</li><li data-zh="上下文访问">Access</li><li data-zh="上下文利用">Utilization</li>
               </ul>
               <p class="case-note"><strong data-zh="员工转岗案例">Employee transfer example</strong> <span data-zh="将转岗通知草稿与审批记录关联起来，并检索当前适用的版本。">Link the draft transfer notice to the approved record and retrieve the version that currently applies.</span></p>
@@ -175,7 +178,7 @@
               <p class="dimension-tag"><span class="dimension-mark" aria-hidden="true">M</span> <span data-zh="组织建模">Organizational Modeling</span></p>
               <h3 id="modeling-title" data-zh="理解组织如何运作">Understand how the organization works</h3>
               <p data-zh="从证据中推断角色、关系、职责、规则和不断变化的运作状态。这些表示有助于判断哪些知识可以复用，以及何时需要更新。">Infer roles, relationships, responsibilities, rules, and changing operational states from evidence. These representations help determine which knowledge can be reused and when it needs to be updated.</p>
-              <ul class="topic-list" aria-label="Modeling topics" data-zh-aria-label="组织建模研究主题">
+              <ul class="topic-list" aria-label="Organizational Modeling topics" data-zh-aria-label="组织建模研究主题">
                 <li data-zh="为什么建模？">Why model?</li><li data-zh="建模对象是什么？">What to model?</li><li data-zh="如何建模？">How to model?</li>
               </ul>
               <p class="case-note"><strong data-zh="员工转岗案例">Employee transfer example</strong> <span data-zh="判断哪些职责会随转岗移交、哪些项目依赖该员工，以及谁有权批准变更。">Infer which responsibilities move, which projects depend on the employee, and who can authorize changes.</span></p>
@@ -193,14 +196,14 @@
               <p class="dimension-tag"><span class="dimension-mark" aria-hidden="true">W</span> <span data-zh="组织工作模式">Organizational Work Patterns</span></p>
               <h3 id="work-title" data-zh="逐步验证，让工作可靠推进">Advance work through verified steps</h3>
               <p data-zh="推断当前工作状态，选择符合相关规则和依赖条件的操作，再核查实际变化，判断工作能否进入下一阶段。">Infer the current work state, choose actions that satisfy the relevant rules and dependencies, and check what changed before deciding whether work can move forward.</p>
-              <ul class="topic-list" aria-label="Work patterns topics" data-zh-aria-label="工作模式研究主题">
+              <ul class="topic-list" aria-label="Organizational Work Patterns topics" data-zh-aria-label="组织工作模式研究主题">
                 <li data-zh="工作状态推断">State inference</li><li data-zh="按状态执行">State-conditioned execution</li><li data-zh="有效的状态转换">Valid state transitions</li>
               </ul>
               <p class="case-note"><strong data-zh="员工转岗案例">Employee transfer example</strong> <span data-zh="确认交接完成，按适用规则重新分配责任，并核实项目记录是否已显示新的负责人。">Confirm the handover, reassign ownership under the applicable rules, and verify that the project record shows the new owner.</span></p>
             </div>
             <figure class="paper-figure">
-              <a class="figure-art work-art" href="./assets/figures/org_working-large.webp" data-enlarge>
-                <img src="./assets/figures/org_working.webp" width="1320" height="1268" loading="lazy" decoding="async" alt="Employee transfer example cycling through work-state inference, state-conditioned action, and verification before advancing, waiting, or recovering." data-zh-alt="员工转岗案例演示工作状态推断、按状态采取行动与结果验证，以及如何据此选择继续、等待或恢复。">
+              <a class="figure-art work-art" href="./assets/figures/org_working-large.webp?v=ea7d7b1e" data-enlarge>
+                <img src="./assets/figures/org_working.webp?v=c914036a" width="1320" height="1292" loading="lazy" decoding="async" alt="Employee transfer example cycling through work-state inference, state-conditioned action, and verification before advancing, waiting, or recovering." data-zh-alt="员工转岗案例演示工作状态推断、按状态采取行动与结果验证，以及如何据此选择继续、等待或恢复。">
               </a>
               <figcaption><span data-zh="员工转岗案例中的状态驱动工作流程。">State-driven work in an employee transfer.</span></figcaption>
             </figure>
@@ -214,9 +217,9 @@
               <p class="case-note"><strong data-zh="员工转岗案例">Employee transfer example</strong> <span data-zh="判断遗漏审批是由证据检索、权限建模还是结果验证引起，再在后续任务中检验针对性改进是否有效。">Diagnose whether a missed approval came from retrieval, authority modeling, or verification, then test a targeted improvement on later work.</span></p>
             </div>
             <dl class="evolution-list">
-              <div><dt data-zh="上下文锚定">Context grounding</dt><dd data-zh="改进证据采集、检索和使用的方式。">Improve how evidence is captured, retrieved, and used.</dd></div>
-              <div><dt data-zh="建模">Modeling</dt><dd data-zh="改进组织知识的推断与维护方法。">Revise how organizational knowledge is inferred and maintained.</dd></div>
-              <div><dt data-zh="工作">Work</dt><dd data-zh="改进工作状态推断、执行和验证。">Improve state inference, execution, and verification.</dd></div>
+              <div><dt data-zh="组织上下文锚定">Organizational Context Grounding</dt><dd data-zh="改进证据采集、检索和使用的方式。">Improve how evidence is captured, retrieved, and used.</dd></div>
+              <div><dt data-zh="组织建模">Organizational Modeling</dt><dd data-zh="改进组织知识的推断与维护方法。">Revise how organizational knowledge is inferred and maintained.</dd></div>
+              <div><dt data-zh="组织工作模式">Organizational Work Patterns</dt><dd data-zh="改进工作状态推断、执行和验证。">Improve state inference, execution, and verification.</dd></div>
               <div><dt data-zh="系统">System</dt><dd data-zh="调整各项能力之间的信息共享与协作方式。">Adapt how capabilities share information and coordinate.</dd></div>
             </dl>
           </article>
@@ -238,7 +241,7 @@
         </div>
         <div class="paper-groups">
           <article class="paper-group context">
-            <h3><span class="dimension-mark" aria-hidden="true">C</span> <span data-zh="上下文锚定">Context Grounding</span></h3>
+            <h3><span class="dimension-mark" aria-hidden="true">C</span> <span data-zh="组织上下文锚定">Organizational Context Grounding</span></h3>
             <dl>
               <div><dt><a href="https://aclanthology.org/2025.emnlp-industry.34/">HERB</a> <span>2025</span></dt><dd data-zh="模型在多种类型的企业记录中查找答案的表现如何？">How well can models find answers across heterogeneous enterprise records?</dd></div>
               <div><dt><a href="https://aclanthology.org/2026.findings-emnlp.2185/">CAROB</a> <span>2026</span></dt><dd data-zh="系统能否在遵守访问权限的同时，整合分散在多份记录中的证据？">Can a system combine evidence across records while respecting who is authorized to see it?</dd></div>
@@ -252,7 +255,7 @@
             </dl>
           </article>
           <article class="paper-group work">
-            <h3><span class="dimension-mark" aria-hidden="true">W</span> <span data-zh="工作模式">Work Patterns</span></h3>
+            <h3><span class="dimension-mark" aria-hidden="true">W</span> <span data-zh="组织工作模式">Organizational Work Patterns</span></h3>
             <dl>
               <div><dt><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/0d744742f6fac4d1134c019b7cef3c8a-Abstract-Datasets_and_Benchmarks_Track.html">TheAgentCompany</a> <span>2025</span></dt><dd data-zh="智能体能在模拟的软件公司中完成哪些工作任务？">What workplace tasks can agents complete in a simulated software company?</dd></div>
               <div><dt><a href="https://arxiv.org/abs/2610.20424">BizAgentBench</a> <span>2026</span></dt><dd data-zh="智能体能否完成长流程业务，并在每个中间步骤遵守相关规定？">Can agents complete long business workflows while satisfying policy constraints at intermediate steps?</dd></div>
@@ -304,9 +307,9 @@
             <label><span data-zh="评测维度">Dimension</span>
               <select name="dimension" aria-controls="benchmark-table">
                 <option value="" data-zh="全部维度">All dimensions</option>
-                <option value="C" data-zh="C · 上下文锚定">C · Context Grounding</option>
+                <option value="C" data-zh="C · 组织上下文锚定">C · Organizational Context Grounding</option>
                 <option value="M" data-zh="M · 组织建模">M · Organizational Modeling</option>
-                <option value="W" data-zh="W · 工作模式">W · Work Patterns</option>
+                <option value="W" data-zh="W · 组织工作模式">W · Organizational Work Patterns</option>
                 <option value="E" data-zh="E · 组织演进">E · Organizational Evolution</option>
                 <option value="N" data-zh="N · 规范性">N · Normativity</option>
                 <option value="R" data-zh="R · 鲁棒性">R · Robustness</option>
@@ -348,9 +351,9 @@
                   <th scope="col" rowspan="2" data-zh="评估与验证">Evaluation and verification</th>
                 </tr>
                 <tr>
-                  <th scope="col" data-dimension="C" aria-label="Context Grounding" data-zh-aria-label="上下文锚定">C</th>
+                  <th scope="col" data-dimension="C" aria-label="Organizational Context Grounding" data-zh-aria-label="组织上下文锚定">C</th>
                   <th scope="col" data-dimension="M" aria-label="Organizational Modeling" data-zh-aria-label="组织建模">M</th>
-                  <th scope="col" data-dimension="W" aria-label="Work Patterns" data-zh-aria-label="工作模式">W</th>
+                  <th scope="col" data-dimension="W" aria-label="Organizational Work Patterns" data-zh-aria-label="组织工作模式">W</th>
                   <th scope="col" data-dimension="E" aria-label="Organizational Evolution" data-zh-aria-label="组织演进">E</th>
                   <th scope="col" data-dimension="N" aria-label="Normativity" data-zh-aria-label="规范性">N</th>
                   <th scope="col" data-dimension="R" aria-label="Robustness" data-zh-aria-label="鲁棒性">R</th>
@@ -722,7 +725,7 @@
             </table>
           </div>
           <p class="benchmark-empty" id="benchmark-empty" hidden data-zh="没有符合当前筛选条件的基准。">No benchmarks match these filters.</p>
-          <p class="table-note" data-zh="C = 上下文锚定 · M = 组织建模 · W = 工作模式 · E = 组织演进 · N = 规范性 · R = 鲁棒性 · S = 可扩展性">C = Context Grounding · M = Modeling · W = Work Patterns · E = Evolution · N = Normativity · R = Robustness · S = Scalability</p>
+          <p class="table-note" data-zh="C = 组织上下文锚定 · M = 组织建模 · W = 组织工作模式 · E = 组织演进 · N = 规范性 · R = 鲁棒性 · S = 可扩展性">C = Organizational Context Grounding · M = Organizational Modeling · W = Organizational Work Patterns · E = Evolution · N = Normativity · R = Robustness · S = Scalability</p>
         </div>
       </div>
     </section>
@@ -783,16 +786,17 @@
             <span>BibTeX</span>
             <button class="button copy-bibtex" type="button" data-copy hidden data-zh="复制 BibTeX">Copy BibTeX</button>
           </div>
-          <pre id="bibtex" lang="en" tabindex="0"><code>@unpublished{zhang-organizational-intelligence,
-  title = {From Organizational Context to Reliable Work:
-           A Survey on Organizational Intelligence of {LLM}},
-  author = {Xuekun Zhang and Yu Mi and Yan Wang and Yuzhou Chen
-            and Yifan Zhu and Zhixuan Chu and Runze Jiang and Yichen Sun
-            and Qirui Liu and Yabo Chen and Long Ma and Chen Deng
-            and Zhizhi Peng and Shuaike Dong and Liu Yang and Zhujun Xue
-            and Boran Jin and Yitong Yang and Zhen Wang and Zhen Bi
-            and Dongyuan Li and Bingyu Zhu and Longtao Huang and Kui Ren},
-  note = {Survey manuscript}
+          <pre id="bibtex" lang="en" tabindex="0"><code>@misc{zhang2026organizationalintelligence,
+  author = {Xuekun Zhang and Yu Mi and Yan Wang and Yuzhou Chen and
+            Yifan Zhu and Zhixuan Chu and Runze Jiang and Yichen Sun and
+            Qirui Liu and Licheng Pan and Han Zheng and Boxuan Wang and
+            Yabo Chen and Long Ma and Cheng Deng and Zhizhi Peng and
+            Shuaike Dong and Liu Yang and Zhujun Xue and Boran Jin and
+            Zhen Wang and Yitong Yang and Zhen Bi and Dongyuan Li and
+            Bingyu Zhu and Longtao Huang and Kui Ren},
+  title  = {From Organizational Context to Reliable Work: A Survey on Organizational Intelligence of {LLM}},
+  year   = {2026},
+  url    = {https://organizational-intelligence.github.io/}
 }</code></pre>
           <p id="copy-status" role="status"></p>
         </div>
