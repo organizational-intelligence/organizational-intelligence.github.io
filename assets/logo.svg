@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="c" x1="7" y1="7" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#F6C76A"/><stop offset="1" stop-color="#ECA249"/></linearGradient>
+    <linearGradient id="m" x1="35" y1="7" x2="58" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#F69A87"/><stop offset="1" stop-color="#E5717D"/></linearGradient>
+    <linearGradient id="w" x1="35" y1="35" x2="58" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#B3A0F4"/><stop offset="1" stop-color="#8974D7"/></linearGradient>
+    <linearGradient id="e" x1="7" y1="35" x2="30" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#8ACEA7"/><stop offset="1" stop-color="#54A692"/></linearGradient>
+  </defs>
+  <path d="M7 16a9 9 0 0 1 9-9h14v14a9 9 0 0 1-9 9H7V16Z" fill="url(#c)"/>
+  <path d="M34 7h14a9 9 0 0 1 9 9v14H43a9 9 0 0 1-9-9V7Z" fill="url(#m)"/>
+  <path d="M57 34v14a9 9 0 0 1-9 9H34V43a9 9 0 0 1 9-9h14Z" fill="url(#w)"/>
+  <path d="M30 57H16a9 9 0 0 1-9-9V34h14a9 9 0 0 1 9 9v14Z" fill="url(#e)"/>
+</svg>

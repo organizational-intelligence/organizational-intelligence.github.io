@@ -266,6 +266,68 @@ function setupCitationCopy() {
   };
 }
 
+function setupMotion() {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement;
+  const button = document.querySelector(".motion-toggle");
+  const map = document.querySelector(".map");
+  const header = document.querySelector(".site-header");
+  const animations = new Set();
+  let paused = false;
+
+  function syncMotion() {
+    const disabled = paused || preference.matches;
+    root.classList.toggle("motion-paused", disabled);
+    button.setAttribute("aria-pressed", String(paused));
+    button.hidden = preference.matches;
+    if (disabled) {
+      for (const animation of animations) animation.finish();
+    }
+  }
+
+  button.addEventListener("click", () => {
+    paused = !paused;
+    syncMotion();
+  });
+  preference.addEventListener("change", syncMotion);
+  syncMotion();
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      revealObserver.unobserve(entry.target);
+      if (preference.matches || paused) continue;
+      const animation = entry.target.animate([
+        { opacity: 0, transform: "translateY(20px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ], { duration: 700, easing: "cubic-bezier(.22, 1, .36, 1)" });
+      animations.add(animation);
+      animation.addEventListener("finish", () => animations.delete(animation), { once: true });
+    }
+  }, { threshold: .08 });
+  for (const element of document.querySelectorAll(".section-intro, .paper-figure, .timeline > div, .dimension-copy, .evolution-list, .paper-group, .quality-list, .benchmark, .agenda-grid article, .citation-grid > div")) {
+    revealObserver.observe(element);
+  }
+
+  const mapObserver = new IntersectionObserver(([entry]) => {
+    map.classList.toggle("is-in-view", entry.isIntersecting);
+  });
+  mapObserver.observe(map);
+
+  let scrollPending = false;
+  function updateHeader() {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    scrollPending = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (scrollPending) return;
+    scrollPending = true;
+    requestAnimationFrame(updateHeader);
+  }, { passive: true });
+  updateHeader();
+}
+
+setupMotion();
 window.addEventListener("hashchange", setCurrentSection);
 setCurrentSection();
 const localizeBenchmarks = setupBenchmarks();
