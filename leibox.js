@@ -481,9 +481,9 @@ function mountCoverageTip() {
 }
 
 const heroCursors = [
-  { selector: ".hero-actions .button-secondary", name: "Lei", color: "#0d99ff" },
-  { selector: ".hero-actions .button-primary", name: "Ada", color: "#9747ff" },
-  { selector: ".hero-actions .button-outline", name: "Kai", color: "#ff24bd" },
+  { selector: ".hero-actions .button-secondary", name: "Yu", color: "#0d99ff" },
+  { selector: ".hero-actions .button-primary", name: "Kun", color: "#9747ff" },
+  { selector: ".hero-actions .button-outline", name: "Yan", color: "#ff24bd" },
 ];
 
 const cursorTiming = { fadeIn: 0.45, press: 0.15, drag: 0.9, ripple: 0.45, hold: 1.9, fadeOut: 0.5 };
