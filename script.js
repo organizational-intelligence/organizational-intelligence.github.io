@@ -47,8 +47,11 @@ function setupLanguage(onChange) {
     for (const { element, name, english, chinese } of translatedAttributes) {
       element.setAttribute(name, isChinese ? chinese : english);
     }
+    const next = isChinese ? "en" : chineseLocale;
     for (const button of buttons) {
-      button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      button.dataset.language = next;
+      const label = button.querySelector(".button-inner span") ?? button;
+      label.textContent = next === chineseLocale ? "中文" : "EN";
     }
     onChange(messages[language]);
   }
