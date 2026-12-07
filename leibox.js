@@ -480,9 +480,152 @@ function mountCoverageTip() {
   };
 }
 
+const heroCursors = [
+  { selector: ".hero-actions .button-secondary", name: "Lei", color: "#0d99ff" },
+  { selector: ".hero-actions .button-primary", name: "Ada", color: "#9747ff" },
+  { selector: ".hero-actions .button-outline", name: "Kai", color: "#ff24bd" },
+];
+
+const cursorTiming = { fadeIn: 0.45, press: 0.15, drag: 0.9, ripple: 0.45, hold: 1.9, fadeOut: 0.5 };
+const frameInset = 4;
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const clamp01 = (value) => Math.max(0, Math.min(1, value));
+
+const cursorArrow =
+  '<svg class="hero-cursor-arrow" width="14" height="20" viewBox="0 0 14 20"><path d="M0 0V18.2L5.1 13.4H12.9Z" fill="var(--cursor)" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const cursorCross =
+  '<svg class="hero-cursor-cross" width="18" height="18" viewBox="-9 -9 18 18"><path d="M0-9V9M-9 0H9" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M0-9V9M-9 0H9" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+function mountHeroFrames() {
+  if (motionPaused()) return null;
+
+  const hosts = heroCursors
+    .map(({ selector, name, color }) => {
+      const button = document.querySelector(selector);
+      if (!button) return null;
+
+      const host = document.createElement("span");
+      host.className = "hero-frame";
+      button.before(host);
+      host.append(button);
+
+      const box = document.createElement("span");
+      box.className = "hero-frame-box";
+      box.setAttribute("aria-hidden", "true");
+      box.innerHTML =
+        '<i class="hero-frame-handle hero-frame-handle-tl"></i><i class="hero-frame-handle hero-frame-handle-tr"></i><i class="hero-frame-handle hero-frame-handle-bl"></i><i class="hero-frame-handle hero-frame-handle-br"></i><span class="hero-frame-size"></span>';
+
+      const cursor = document.createElement("span");
+      cursor.className = "hero-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.style.setProperty("--cursor", color);
+      cursor.innerHTML = `${cursorArrow}${cursorCross}<span class="hero-cursor-tag">${name}</span><span class="hero-cursor-ripple"></span>`;
+
+      host.append(box, cursor);
+      button.classList.add("is-framing");
+      for (const child of button.children) child.style.clipPath = "inset(-10px 100% -10px 0)";
+      return {
+        host,
+        button,
+        box,
+        size: box.querySelector(".hero-frame-size"),
+        cursor,
+        ripple: cursor.querySelector(".hero-cursor-ripple"),
+      };
+    })
+    .filter(Boolean);
+
+  if (hosts.length === 0) return null;
+
+  const { fadeIn, press, drag, ripple, hold, fadeOut } = cursorTiming;
+  const dragStart = fadeIn + press;
+  const release = dragStart + drag;
+  const fadeStart = release + hold;
+  const total = fadeStart + fadeOut;
+  let frame = 0;
+
+  function draw(now) {
+    const t = (now - start) / 1000;
+    if (t >= total) {
+      hide();
+      return;
+    }
+
+    const growth = easeInOut(clamp01((t - dragStart) / drag));
+    const alpha = t < fadeIn ? t / fadeIn : t > fadeStart ? clamp01((total - t) / fadeOut) : 1;
+    const rippleK = (t - release) / ripple;
+    const holding = t >= fadeIn && t < release;
+
+    for (const item of hosts) {
+      const width = (item.button.offsetWidth + frameInset * 2) * growth;
+      const height = (item.button.offsetHeight + frameInset * 2) * growth;
+      item.box.style.width = `${width}px`;
+      item.box.style.height = `${height}px`;
+      item.box.style.opacity = t < dragStart ? 0 : alpha;
+      item.size.textContent = `${Math.round(width)} × ${Math.round(height)}`;
+      item.cursor.style.transform = `translate(${width - frameInset}px, ${height - frameInset}px)`;
+      item.cursor.style.opacity = alpha;
+      item.cursor.classList.toggle("is-cross", holding);
+      item.cursor.classList.toggle("is-down", holding);
+      item.button.classList.toggle("is-framing", t < release);
+
+      const edge = item.host.getBoundingClientRect().left + width - frameInset;
+      for (const child of item.button.children) {
+        const hidden = Math.max(0, child.getBoundingClientRect().right - edge);
+        child.style.clipPath = `inset(-10px ${hidden}px -10px 0)`;
+      }
+
+      if (rippleK >= 0 && rippleK <= 1) {
+        const radius = 3 + 14 * rippleK;
+        item.ripple.style.width = item.ripple.style.height = `${radius * 2}px`;
+        item.ripple.style.left = item.ripple.style.top = `${-radius}px`;
+        item.ripple.style.opacity = (1 - rippleK) * 0.7;
+      } else {
+        item.ripple.style.opacity = 0;
+      }
+    }
+
+    frame = requestAnimationFrame(draw);
+  }
+
+  function reveal() {
+    for (const item of hosts) {
+      item.button.classList.remove("is-framing");
+      for (const child of item.button.children) child.style.clipPath = "";
+    }
+  }
+
+  function hide() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    reveal();
+    for (const item of hosts) {
+      item.box.style.opacity = 0;
+      item.cursor.style.opacity = 0;
+    }
+  }
+
+  let start = 0;
+  frame = requestAnimationFrame((now) => {
+    start = now;
+    draw(now);
+  });
+
+  return {
+    update(next) {
+      if (next?.reducedMotion) hide();
+    },
+    destroy() {
+      cancelAnimationFrame(frame);
+      reveal();
+      for (const item of hosts) item.host.replaceWith(item.button);
+    },
+  };
+}
+
 function mountAll() {
   components.forEach((component) => component.destroy());
-  components = [mountThesis(), mountPapers(), mountCards(), mountToc(), mountCoverageTip(), mountLanguageSwitch()].filter(Boolean);
+  components = [mountThesis(), mountPapers(), mountCards(), mountToc(), mountCoverageTip(), mountLanguageSwitch(), mountHeroFrames()].filter(Boolean);
 }
 
 mountAll();
